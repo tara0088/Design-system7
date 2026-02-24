@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Notification Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">JobTracker</div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#settings" class="nav-link" data-page="settings">Settings</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <main id="dashboard-page" class="page active">
+        <div class="container">
+            <header class="page-header">
+                <h1>Job Opportunities</h1>
+                <p class="subtitle">Find your perfect role</p>
+            </header>
+
+            <!-- Preferences Not Set Banner -->
+            <div id="preferences-banner" class="banner banner-info hidden">
+                <span class="banner-icon">ℹ️</span>
+                <span class="banner-text">Set your preferences to activate intelligent matching.</span>
+                <a href="#settings" class="banner-link">Go to Settings</a>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <input type="text" id="keyword-search" class="filter-input" placeholder="Search keywords...">
+                </div>
+                <div class="filter-group">
+                    <select id="location-filter" class="filter-select">
+                        <option value="">All Locations</option>
+                        <option value="New York">New York</option>
+                        <option value="San Francisco">San Francisco</option>
+                        <option value="Los Angeles">Los Angeles</option>
+                        <option value="Chicago">Chicago</option>
+                        <option value="Austin">Austin</option>
+                        <option value="Seattle">Seattle</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="mode-filter" class="filter-select">
+                        <option value="">All Modes</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Onsite">Onsite</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="experience-filter" class="filter-select">
+                        <option value="">All Levels</option>
+                        <option value="Entry">Entry Level</option>
+                        <option value="Mid">Mid Level</option>
+                        <option value="Senior">Senior Level</option>
+                        <option value="Lead">Lead/Principal</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="source-filter" class="filter-select">
+                        <option value="">All Sources</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Indeed">Indeed</option>
+                        <option value="Glassdoor">Glassdoor</option>
+                        <option value="Company">Company Website</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="sort-by" class="filter-select">
+                        <option value="latest">Latest</option>
+                        <option value="match">Match Score</option>
+                        <option value="salary">Salary</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Match Toggle -->
+            <div class="match-toggle-container">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="show-matches-only">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">Show only jobs above my threshold</span>
+                <span id="threshold-display" class="threshold-display"></span>
+            </div>
+
+            <!-- Job Count -->
+            <div class="job-count">
+                <span id="job-count-text">Loading jobs...</span>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div id="jobs-container" class="jobs-grid">
+                <!-- Jobs will be rendered here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">🔍</div>
+                <h3>No roles match your criteria</h3>
+                <p>Adjust filters or lower threshold</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Page -->
+    <main id="settings-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <h1>Preferences</h1>
+                <p class="subtitle">Customize your job matching</p>
+            </header>
+
+            <form id="preferences-form" class="preferences-form">
+                <!-- Role Keywords -->
+                <div class="form-group">
+                    <label for="role-keywords">Role Keywords</label>
+                    <input type="text" id="role-keywords" class="form-input" placeholder="e.g., Frontend, React, UI Developer">
+                    <span class="form-hint">Comma-separated keywords to match in job titles and descriptions</span>
+                </div>
+
+                <!-- Preferred Locations -->
+                <div class="form-group">
+                    <label for="preferred-locations">Preferred Locations</label>
+                    <select id="preferred-locations" class="form-select" multiple>
+                        <option value="New York">New York</option>
+                        <option value="San Francisco">San Francisco</option>
+                        <option value="Los Angeles">Los Angeles</option>
+                        <option value="Chicago">Chicago</option>
+                        <option value="Austin">Austin</option>
+                        <option value="Seattle">Seattle</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                    <span class="form-hint">Hold Ctrl/Cmd to select multiple locations</span>
+                </div>
+
+                <!-- Preferred Mode -->
+                <div class="form-group">
+                    <label>Preferred Work Mode</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="preferred-mode" value="Remote">
+                            <span class="checkbox-text">Remote</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="preferred-mode" value="Hybrid">
+                            <span class="checkbox-text">Hybrid</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="preferred-mode" value="Onsite">
+                            <span class="checkbox-text">Onsite</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Experience Level -->
+                <div class="form-group">
+                    <label for="experience-level">Experience Level</label>
+                    <select id="experience-level" class="form-select">
+                        <option value="">Select your level</option>
+                        <option value="Entry">Entry Level</option>
+                        <option value="Mid">Mid Level</option>
+                        <option value="Senior">Senior Level</option>
+                        <option value="Lead">Lead/Principal</option>
+                    </select>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <label for="skills">Your Skills</label>
+                    <input type="text" id="skills" class="form-input" placeholder="e.g., JavaScript, React, Node.js, TypeScript">
+                    <span class="form-hint">Comma-separated skills to match against job requirements</span>
+                </div>
+
+                <!-- Minimum Match Score -->
+                <div class="form-group">
+                    <label for="min-match-score">
+                        Minimum Match Score: <span id="score-value">40</span>
+                    </label>
+                    <input type="range" id="min-match-score" class="form-slider" min="0" max="100" value="40">
+                    <div class="slider-labels">
+                        <span>0</span>
+                        <span>25</span>
+                        <span>50</span>
+                        <span>75</span>
+                        <span>100</span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                    <button type="button" id="clear-preferences" class="btn btn-secondary">Clear All</button>
+                </div>
+
+                <!-- Save Confirmation -->
+                <div id="save-confirmation" class="save-confirmation hidden">
+                    Preferences saved successfully!
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
